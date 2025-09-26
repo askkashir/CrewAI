@@ -1,0 +1,23 @@
+[project]
+name = "crewai-meeting-workflow"
+version = "0.1.0"
+description = "Meeting to Jira to Code to Specs workflow using CrewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.201.0,<1.0.0",
+    "python-dotenv>=1.1.1",
+]
+
+[project.scripts]
+run_workflow = "src.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.crewai]
+type = "crew"
